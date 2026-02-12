@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proforma Invoice Builder — EU Customs Documentation</title>
+  <meta name="description" content="Generate professional EU-compliant Proforma Invoices for international customs clearance. Fill in the form and download a ready-to-use PDF.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ═══════════════════ HEADER ═══════════════════ -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="logo">
+          <img class="logo-image" src="Bilder/tullify-logo.png" alt="Tullify logo">
+          <h1>Proforma Invoice Builder</h1>
+        </div>
+        <button type="button" class="btn btn-new-invoice" id="btnNewInvoice">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          New invoice
+        </button>
+      </div>
+      <p class="header-subtitle">EU-compliant customs documentation generator</p>
+    </div>
+  </header>
+
+  <!-- ═══════════════════ MAIN LAYOUT ═══════════════════ -->
+  <main class="app-main">
+
+    <!-- ─── FORM PANEL ─── -->
+    <div class="form-panel">
+
+      <!-- Validation Banner -->
+      <div id="validationBanner" class="validation-banner hidden">
+        <div class="banner-header">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <span>Please fix the following errors:</span>
+        </div>
+        <ul id="validationErrors"></ul>
+      </div>
+
+      <!-- ─── SECTION: Exporter ─── -->
+      <section class="form-section">
+        <div class="section-header" data-toggle="exporter">
+          <h2>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+            Exporter (Sender)
+          </h2>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </div>
+        <div class="section-body" id="exporter">
+          <div class="field-group">
+            <div class="field">
+              <label for="expCompany">Company Name <span class="req">*</span></label>
+              <input type="text" id="expCompany" placeholder="Acme Trading AB" required>
+            </div>
+          </div>
+          <div class="field-group two-col">
+            <div class="field">
+              <label for="expStreet">Street Address <span class="req">*</span></label>
+              <input type="text" id="expStreet" placeholder="Storgatan 12" required>
+            </div>
+            <div class="field">
+              <label for="expPostal">Postal Code <span class="req">*</span></label>
+              <input type="text" id="expPostal" placeholder="114 35" required>
+            </div>
+          </div>
+          <div class="field-group two-col">
+            <div class="field">
+              <label for="expCity">City <span class="req">*</span></label>
+              <input type="text" id="expCity" placeholder="Stockholm" required>
+            </div>
+            <div class="field">
+              <label for="expCountry">Country <span class="req">*</span></label>
+              <input type="text" id="expCountry" placeholder="Sweden" required>
+            </div>
+          </div>
+          <div class="field-group">
+            <div class="field">
+              <label for="expEORI">EORI Number</label>
+              <input type="text" id="expEORI" placeholder="SE5567890123">
+            </div>
+          </div>
+          <div class="field-group two-col">
+            <div class="field">
+              <label for="expEmail">Email</label>
+              <input type="email" id="expEmail" placeholder="export@acme.com">
+            </div>
+            <div class="field">
+              <label for="expPhone">Phone</label>
+              <input type="tel" id="expPhone" placeholder="+46 70 123 4567">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── SECTION: Importer ─── -->
+      <section class="form-section">
+        <div class="section-header" data-toggle="importer">
+          <h2>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            Importer (Receiver)
+          </h2>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </div>
+        <div class="section-body" id="importer">
+          <div class="field-group">
+            <div class="field">
+              <label for="impCompany">Company / Name <span class="req">*</span></label>
+              <input type="text" id="impCompany" placeholder="Global Imports Ltd" required>
+            </div>
+          </div>
+          <div class="field-group two-col">
+            <div class="field">
+              <label for="impStreet">Street Address <span class="req">*</span></label>
+              <input type="text" id="impStreet" placeholder="123 High Street" required>
+            </div>
+            <div class="field">
+              <label for="impPostal">Postal Code <span class="req">*</span></label>
+              <input type="text" id="impPostal" placeholder="EC1A 1BB" required>
+            </div>
+          </div>
+          <div class="field-group two-col">
+            <div class="field">
+              <label for="impCity">City <span class="req">*</span></label>
+              <input type="text" id="impCity" placeholder="London" required>
+            </div>
+            <div class="field">
+              <label for="impCountry">Country <span class="req">*</span></label>
+              <input type="text" id="impCountry" placeholder="United Kingdom" required>
+            </div>
+          </div>
+          <div class="field-group">
+            <div class="field">
+              <label for="impEORI">EORI Number</label>
+              <input type="text" id="impEORI" placeholder="GB123456789000">
+            </div>
+          </div>
+          <div class="field-group two-col">
+            <div class="field">
+              <label for="impEmail">Email</label>
+              <input type="email" id="impEmail" placeholder="imports@global.co.uk">
+            </div>
+            <div class="field">
+              <label for="impPhone">Phone</label>
+              <input type="tel" id="impPhone" placeholder="+44 20 1234 5678">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── SECTION: Shipment Details ─── -->
+      <section class="form-section">
+        <div class="section-header" data-toggle="shipment">
+          <h2>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+              <rect x="1" y="3" width="15" height="13"/>
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+              <circle cx="5.5" cy="18.5" r="2.5"/>
+              <circle cx="18.5" cy="18.5" r="2.5"/>
+            </svg>
+            Shipment Details
+          </h2>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </div>
+        <div class="section-body" id="shipment">
+          <div class="field-group two-col">
+            <div class="field">
+              <label for="invoiceNumber">Invoice Number</label>
+              <input type="text" id="invoiceNumber" placeholder="Auto-generated if blank">
+            </div>
+            <div class="field">
+              <label for="invoiceDate">Invoice Date</label>
+              <input type="date" id="invoiceDate">
+            </div>
+          </div>
+          <div class="field-group two-col">
+            <div class="field">
+              <label for="currency">Currency</label>
+              <select id="currency">
+                <option value="EUR" selected>EUR — Euro</option>
+                <option value="USD">USD — US Dollar</option>
+                <option value="GBP">GBP — British Pound</option>
+                <option value="SEK">SEK — Swedish Krona</option>
+                <option value="NOK">NOK — Norwegian Krone</option>
+                <option value="DKK">DKK — Danish Krone</option>
+                <option value="CHF">CHF — Swiss Franc</option>
+                <option value="JPY">JPY — Japanese Yen</option>
+                <option value="CNY">CNY — Chinese Yuan</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="incoterm">Incoterm <span class="req">*</span></label>
+              <select id="incoterm" required>
+                <option value="">Select Incoterm</option>
+                <option value="EXW">EXW — Ex Works</option>
+                <option value="FCA">FCA — Free Carrier</option>
+                <option value="FAS">FAS — Free Alongside Ship</option>
+                <option value="FOB">FOB — Free on Board</option>
+                <option value="CPT">CPT — Carriage Paid To</option>
+                <option value="CIF">CIF — Cost, Insurance & Freight</option>
+                <option value="CFR">CFR — Cost and Freight</option>
+                <option value="CIP">CIP — Carriage & Insurance Paid</option>
+                <option value="DAP">DAP — Delivered at Place</option>
+                <option value="DPU">DPU — Delivered at Place Unloaded</option>
+                <option value="DDP">DDP — Delivered Duty Paid</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-group two-col">
+            <div class="field">
+              <label for="originCountry">Country of Origin <span class="req">*</span></label>
+              <input type="text" id="originCountry" placeholder="Sweden" required>
+            </div>
+            <div class="field">
+              <label for="exportReason">Reason for Export <span class="req">*</span></label>
+              <select id="exportReason" required>
+                <option value="">Select reason</option>
+                <option value="Sale">Sale</option>
+                <option value="Gift">Gift</option>
+                <option value="Sample">Sample</option>
+                <option value="Exhibition">Exhibition</option>
+                <option value="Return">Return</option>
+                <option value="Repair">Repair</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-group three-col">
+            <div class="field">
+              <label for="grossWeight">Gross Weight (kg) <span class="req">*</span></label>
+              <input type="number" id="grossWeight" step="0.01" min="0" placeholder="12.50" required>
+            </div>
+            <div class="field">
+              <label for="netWeight">Net Weight (kg) <span class="req">*</span></label>
+              <input type="number" id="netWeight" step="0.01" min="0" placeholder="10.00" required>
+            </div>
+            <div class="field">
+              <label for="totalPackages">Total Packages <span class="req">*</span></label>
+              <input type="number" id="totalPackages" min="1" placeholder="2" required>
+            </div>
+          </div>
+          <div class="field-group">
+            <div class="field">
+              <label for="transportMode">Transport Mode <span class="req">*</span></label>
+              <select id="transportMode" required>
+                <option value="">Select mode</option>
+                <option value="Air">Air</option>
+                <option value="Sea">Sea</option>
+                <option value="Road">Road</option>
+                <option value="Courier">Courier</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── SECTION: Goods / Line Items ─── -->
+      <section class="form-section">
+        <div class="section-header" data-toggle="goods">
+          <h2>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+              <line x1="12" y1="22.08" x2="12" y2="12"/>
+            </svg>
+            Goods / Line Items
+          </h2>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </div>
+        <div class="section-body" id="goods">
+          <div id="lineItemsContainer">
+            <!-- Line items injected here by JS -->
+          </div>
+          <button type="button" class="btn btn-add" id="addLineItem">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+              <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>
+            </svg>
+            Add Line Item
+          </button>
+        </div>
+      </section>
+
+      <!-- ─── ACTION BAR ─── -->
+      <div class="action-bar">
+        <button type="button" class="btn btn-secondary" id="btnValidate">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+          Validate
+        </button>
+        <button type="button" class="btn btn-secondary" id="btnPreview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          Preview
+        </button>
+        <button type="button" class="btn btn-primary" id="btnDownload">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Download PDF
+        </button>
+      </div>
+
+    </div>
+
+    <!-- ─── PREVIEW PANEL ─── -->
+    <div class="preview-panel" id="previewPanel">
+      <div class="preview-toolbar">
+        <span>Invoice Preview</span>
+        <button type="button" class="btn-close-preview" id="closePreview" title="Close preview">✕</button>
+      </div>
+      <div class="preview-content" id="previewContent">
+        <div class="preview-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+          </svg>
+          <p>Fill in the form and click <strong>Preview</strong> to see your invoice.</p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ─── TOAST ─── -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- ─── SCRIPTS ─── -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
